@@ -101,7 +101,18 @@ def block_condition(f):
 def is_valid(cage, assignment):
     return cage.sum == sum(assignment) and len(set(assignment)) == len(assignment) # no duplicate elements
 
+# outputs: (1, 1), (1, 2) ... (9, 9) for cage.count = 2
+# I could have used the loops, but the problem is we don't know how many nested loops are needed in advance.
+# I will simplify the problem with defining functions for cage.count = 2, 3 and 4, 
+# so that the overhat of calling the recursive function is reduced.
 def every_combination(cage):
+    if cage.count == 2:
+        return every_combination_two_tuple()
+    elif cage.count == 3:
+        return every_combination_three_tuple()
+    elif cage.count == 4:
+        return every_combination_four_tuple()
+    
     stack = []
     combs = []
 
@@ -117,6 +128,31 @@ def every_combination(cage):
 
     go()
     return combs
+
+def every_combination_two_tuple():
+    combs = []
+    for i in range(1, g.m + 1):
+        for j in range(1, g.m + 1):
+            combs.append((i, j))
+    return combs
+
+def every_combination_three_tuple():
+    combs = []
+    for i in range(1, g.m + 1):
+        for j in range(1, g.m + 1):
+            for k in range(1, g.m + 1):
+                combs.append((i, j, k))
+    return combs
+
+def every_combination_four_tuple():
+    combs = []
+    for i in range(1, g.m + 1):
+        for j in range(1, g.m + 1):
+            for k in range(1, g.m + 1):
+                for l in range(1, g.m + 1):
+                    combs.append((i, j, k, l))
+    return combs
+        
 
 
 
