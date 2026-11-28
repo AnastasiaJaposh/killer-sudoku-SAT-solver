@@ -104,7 +104,7 @@ def is_valid(cage, assignment):
 # outputs: (1, 1), (1, 2) ... (9, 9) for cage.count = 2
 # I could have used the loops, but the problem is we don't know how many nested loops are needed in advance.
 # I will simplify the problem with defining functions for cage.count = 2, 3 and 4, 
-# so that the overhat of calling the recursive function is reduced.
+# so that the overhat of calling the recursive functions is reduced in the total run.
 def every_combination(cage):
     if cage.count == 2:
         return every_combination_two_tuple()
