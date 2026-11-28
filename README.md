@@ -21,6 +21,7 @@ The solution will be inserting a number 1,...,N in each block, so that:
 - Encoding into CNF
 - Provided instances
 - Results for the provided instances
+- Remarks
 
 ## Motivation
 After receiving an input in the correct format, it will encode the problem into a CNF formula in DIMACS CNF format in file temp/formula.cnf, then the script runs the Glucose 4.2 SAT-solver on this formula, outputting the raw results into temp/result.txt. The results will be decoded and printing to temp/solution.txt file, which will be simply numbers in a grid put correctly or UNSAT, which means that it is not solvable.
@@ -54,7 +55,11 @@ This way each proposition $1,...,n^3$ is taken.
 
 For rules 1,...,4 mentioned above, I calculate the formulas the following way
 1. At least 1 k in the square/row/column/block
-2. At most 1 k in the square/row/column/block
+2. At most 1 k in the square/row/column/block  
+
+For example, lets say we have $p_1, p_2, p_3, p_4$ denoting that on square (0,0), 1, 2, 3, 4 is placed, respectively.  
+Then for at least 1 in the square condition: $p_1 \lor p_2 \lor p_3 \lor p_4$  
+and for at most 1 in the square condition: $ \neg p_1 \lor \neg p_2$, $ \neg p_1 \lor \neg p_3$, $ \neg p_1 \lor \neg p_4$, $ \neg p_2 \lor \neg p_3$, $ \neg p_2 \lor \neg p_4$, $ \neg p_3 \lor \neg p_4$ as separate clauses.
 
 The cage rule, is done by a different approach. The non-model approach is used. First all possible m-tuple combinations of numbers is calculated, and then they are filtered out, such that the combination is not satisfactory for the solved problem. Then we negate each variable and calculate the conjuncture.
 
@@ -73,3 +78,6 @@ Conducted experiments for these instances. *instance* - *experiment_output_file*
 2. grid_3.in - ./result/grid_3_solved.txt
 3. grid_3_harder.in - ./result/grid_3_harder_solved.txt
 4. grid_unsat_2.in - ./result/grid_unsat_2_output.txt
+
+## Remarks
+- Running the input on instances/grid_4.in takes too much time. I tried to run it however, although it did start executing, after around 10 minutes it was still at a small percentage. 
