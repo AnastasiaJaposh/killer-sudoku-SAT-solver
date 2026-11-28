@@ -3,15 +3,16 @@ import parse_input as p;
 
 def encode(file):
     f = open(file, "w+")
-    f.write("                                            ") # I should have enough spaces to prepend the first line, without messing up the formulas
+    f.write("                                                                                                                                                 \n") # I should have enough spaces to prepend the first line, without messing up the formulas
     unique_square_value_condition(f)
     row_condition(f)
     column_condition(f)
     block_condition(f)
     cage_condition(f)
 
+    # we prepend this at the start instead of the spaces I wrote earlier
     f.seek(0,0)
-    f.write(f"p cnf {g.m**3} {g.formulas_count}\n")
+    f.write(f"p cnf {g.m**3} {g.formulas_count}")
     f.close()
 
 
@@ -20,7 +21,6 @@ def convert(k, r, c):
     return (k - 1)*(g.m**2) + r*g.m + c + 1
 
 def unique_square_value_condition(f):
-    # f = open(file, "a")
     
     at_least_one = ""
     # at most one
@@ -36,7 +36,6 @@ def unique_square_value_condition(f):
             at_least_one = ""
 
 def row_condition(f):
-    # f = open(file, "a")
     at_least_one = ""
 
     for k in range(1, g.m + 1):
@@ -49,10 +48,8 @@ def row_condition(f):
             f.write(at_least_one + "0\n")
             g.formulas_count += 1
             at_least_one = ""
-    # f.close()
 
 def column_condition(f):
-    # f = open(file, "a")
     at_least_one = ""
 
 
@@ -66,7 +63,8 @@ def column_condition(f):
             f.write(at_least_one + "0\n")
             g.formulas_count += 1
             at_least_one = ""
-    # f.close()    
+
+# methods for block condition:
 
 def block_offset_to_coordinate(x, y, p):
     return x * g.n + (p // g.n), y * g.n + (p % g.n)
@@ -80,7 +78,6 @@ def block_condition(f):
     # +6 +7 +8
     # so if we have lets say +5 offset, we can identify that the coordinates of this in the grid is x * n + (5 // g.n), y * n + (5 % g.n)
 
-    # f = open(file, "a")
     
     at_least_one = ""
     for k in range(1, g.m + 1):
@@ -96,7 +93,8 @@ def block_condition(f):
                 f.write(at_least_one + "0\n")
                 g.formulas_count += 1
                 at_least_one = ""
-    # f.close()    
+
+# methods for cage condition:
 
 def is_valid(cage, assignment):
     return cage.sum == sum(assignment) and len(set(assignment)) == len(assignment) # no duplicate elements
@@ -168,12 +166,12 @@ def cage_condition(f):
     # if they arent valid negate each variable and add to the file
     for cag in g.cages:
         for combination in every_combination(cag): # combination would be (1,1) or (1,2) etc
-            if(is_valid(cag, combination)):
+            if(is_valid(cag, combination)): # we need the non-model so valid combinations are skipped
                 continue
 
             formula = ""
             for i in range(cag.count):
-                formula += f"-{convert(combination[i], cag.squares[i][0], cag.squares[i][1])} "
+                formula += f"-{convert(combination[i], cag.squares[i][0], cag.squares[i][1])} " # negate the conditions
             f.write(formula + "0\n")
             g.formulas_count += 1
     
